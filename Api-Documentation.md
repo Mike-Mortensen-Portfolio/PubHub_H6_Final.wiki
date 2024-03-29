@@ -1,9 +1,9 @@
 ## API Error response codes description
 
 ### Duplicate Problem Specification
-We have this customized problem, which can be returned in the response body when a certain error occurs.
+If you recieved this repsonse is means that the attempt to persist an entity yielded a conflict - this specific conflict represents a duplication error and essentially means that the entity already exists.
 
-It will be thrown when an entity already persist in the backend storage with the same values that is being sent with the request. 
+Make sure to only push data for creation that is not already persisted. If you intended to update an entity use the update endpoints for the respective endpoint you're attempting to update.
 
 The Statuscode is 409 and you can read further about that specific status code by accessing this [link](https://www.webfx.com/web-development/glossary/http-status-codes/what-is-a-409-status-code/).
 
