@@ -1,9 +1,0 @@
-## API Error response codes description
-
-| **Type**                         | **Description**                                                                                            | **StatusCode**                                                                                            |
-|----------------------------------|------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|
-| BadRequestSpecification          | Will be thrown if the model data or format is invalid.                                                     | [Status 400](https://www.webfx.com/web-development/glossary/http-status-codes/what-is-a-400-status-code/) |
-| DuplicateProblemSpecification    | Will be thrown if an Entity is already existing in the DB; meaning it will be a duplication specification. | [Status 409](https://www.webfx.com/web-development/glossary/http-status-codes/what-is-a-409-status-code/) |
-| NotFoundSpecification            | Will be thrown if a property is null or cannot be found.                                                   | [Status 404](https://www.webfx.com/web-development/glossary/http-status-codes/what-is-a-404-status-code/) |
-| UnprocessableEntitySpecification | Will be thrown if an entity can't be processed because of one or more criteria.                            | [Status 422](https://www.webfx.com/web-development/glossary/http-status-codes/what-is-a-422-status-code/) |
-| InternalServerErrorSpecification | Will be thrown if internal servers have trouble processing the request.                                    | [Status 500](https://www.webfx.com/web-development/glossary/http-status-codes/what-is-a-500-status-code/) |
