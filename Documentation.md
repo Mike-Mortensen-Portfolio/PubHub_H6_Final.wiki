@@ -1,6 +1,6 @@
 ## API Error response codes description
 
-| **Type**                         | **Description**                                                                                            | **StatusCode w. link**                                                                                    |
+| **Type**                         | **Description**                                                                                            | **StatusCode**                                                                                            |
 |----------------------------------|------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|
 | BadRequestSpecification          | Will be thrown if the model data or format is invalid.                                                     | [Status 400](https://www.webfx.com/web-development/glossary/http-status-codes/what-is-a-400-status-code/) |
 | DuplicateProblemSpecification    | Will be thrown if an Entity is already existing in the DB; meaning it will be a duplication specification. | [Status 409](https://www.webfx.com/web-development/glossary/http-status-codes/what-is-a-409-status-code/) |
