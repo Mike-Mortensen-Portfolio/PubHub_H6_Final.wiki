@@ -11,32 +11,32 @@ The Statuscode is 409 and you can read further about that specific status code b
 
 ### User endpoints
 
-| **Api endpoint**            | **Description**              | **Request body**          | **Response body**  | **Status code**    |
-|-----------------------------|------------------------------|---------------------------|--------------------|--------------------|
-| `POST/users`                | Adds a user                  | UserCreateModel item      | None               | Status 201 CREATED |
-| `GET/users/{id}`            | Gets a user                  | int                       | UserInfoModel item | Status 200 OK      |
-| `GET/users/{id}/books`      | Gets a users and their books | int                       | BookInfoModel item | Status 200 OK      |
-| `PUT/users/{id}`            | Updates a user               | int, UserUpdateModel item | UserInfoModel item | Status 200 OK      |
-| `DELETE/users/{id}`         | Soft-deletes a user          | int                       | None               | Status 200 OK      |
-| `DELETE/users/{id}/suspend` | Suspends a user              | int                       | None               | Status 200 OK      |
+| **API endpoint**             | **Description**              | **Request body**          | **Response body**    | **Status code**    |
+|------------------------------|------------------------------|---------------------------|----------------------|--------------------|
+| `POST /users`                | Adds a user                  | `UserCreateModel` item    | None                 | Status 201 CREATED |
+| `GET /users/{id}`            | Gets a user                  | None                      | `UserInfoModel` item | Status 200 OK      |
+| `GET /users/{id}/books`      | Gets a users and their books | None                      | `BookInfoModel` item | Status 200 OK      |
+| `PUT /users/{id}`            | Updates a user               | `UserUpdateModel` item    | `UserInfoModel` item | Status 200 OK      |
+| `DELETE /users/{id}`         | Soft-deletes a user          | None                      | None                 | Status 200 OK      |
+| `DELETE /users/{id}/suspend` | Suspends a user              | None                      | None                 | Status 200 OK      |
 
 ### Book endpoints
 
-| **Api endpoint**    | **Description**     | **Request body**          | **Response body**      | **Status code**    |
-|---------------------|---------------------|---------------------------|------------------------|--------------------|
-| `POST/books`        | Adds a book         | BookCreateModel item      | None                   | Status 201 CREATED |
-| `GET/books`         | Gets all books      | BookQuery item            | Array of BookInfoModel | Status 200 OK      |
-| `GET/books/{id}`    | Gets a book         | int                       | BookInfoModel item     | Status 200 OK      |
-| `PUT/books/{id}`    | Updates a book      | int, BookUpdateModel item | BookInfoModel item     | Status 200 OK      |
-| `DELETE/books/{id}` | Soft-deletes a book | int                       | None                   | Status 200 OK      |
+| **API endpoint**     | **Description**     | **Request body**          | **Response body**      | **Status code**    |
+|----------------------|---------------------|---------------------------|------------------------|--------------------|
+| `POST /books`        | Adds a book         | `BookCreateModel` item    | None                   | Status 201 CREATED |
+| `GET /books`         | Gets all books      | `BookQuery` item          | `BookInfoModel` array  | Status 200 OK      |
+| `GET /books/{id}`    | Gets a book         | None                      | `BookInfoModel` item   | Status 200 OK      |
+| `PUT /books/{id}`    | Updates a book      | `BookUpdateModel` item    | `BookInfoModel` item   | Status 200 OK      |
+| `DELETE /books/{id}` | Soft-deletes a book | None                      | None                   | Status 200 OK      |
 
 ### Publisher endpoints
 
-| **Api endpoint**            | **Description**          | **Request body**               | **Response body**                | **Status code**    |
-|-----------------------------|--------------------------|--------------------------------|----------------------------------|--------------------|
-| `POST/publishers`           | Adds a publisher         | PublisherCreateModel item      | None                             | Status 201 CREATED |
-| `Get/publishers`            | Gets all publishers      | None                           | Array of PublisherInfoModel item | Status 200 OK      |
-| `GET/publishers/{id}`       | Gets a publisher         | int                            | PublisherInfoModel item          | Status 200 OK      |
-| `GET/publishers/{id}/books` | Gets a publisher's books | int                            | Array of BookInfoModel item      | Status 200 OK      |
-| `PUT/publishers/{id}`       | Updates a publisher      | int, PublisherUpdateModel item | None                             | Status 200 OK      |
-| `DELETE/publishers/{id}`    | Soft-deletes a publisher | int                            | None                             | Status 200 OK      |
+| **API endpoint**             | **Description**          | **Request body**               | **Response body**                | **Status code**    |
+|------------------------------|--------------------------|--------------------------------|----------------------------------|--------------------|
+| `POST /publishers`           | Adds a publisher         | `PublisherCreateModel` item    | None                             | Status 201 CREATED |
+| `Get /publishers`            | Gets all publishers      | None                           | `PublisherInfoModel` array       | Status 200 OK      |
+| `GET /publishers/{id}`       | Gets a publisher         | None                           | `PublisherInfoModel` item        | Status 200 OK      |
+| `GET /publishers/{id}/books` | Gets a publisher's books | None                           | `BookInfoModel` item             | Status 200 OK      |
+| `PUT /publishers/{id}`       | Updates a publisher      | `PublisherUpdateModel` item    | None                             | Status 200 OK      |
+| `DELETE /publishers/{id}`    | Soft-deletes a publisher | None                           | None                             | Status 200 OK      |
