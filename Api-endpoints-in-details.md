@@ -224,11 +224,9 @@ string refreshToken= "refreshTokenHere";
 
 #### `GET /users/{id}`
 
-**Request body example:**
+**URL parameters:**
 
-```c#
-Guid userId = "userIdGuidHere";
-```
+`id`: ID of the user.
 
 **Response body examples:**
 
