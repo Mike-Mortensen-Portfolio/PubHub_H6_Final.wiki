@@ -1,8 +1,10 @@
-This will include the API endpoints in further details, in case the overview tables didn't provide sufficient information.
+This will include the API endpoints in further details, in case the overview tables didn't provide sufficient information. All of the endpoints, except the Authentication endpoints, will also be authenticated on the request they make, in order to secure the API.
 
 ## Authentication endpoints
 
 #### `POST /auth/user`
+
+This endpoint is to register an end-user of the Book mobile or Book web applications, there need to be provided a certain information of the new user when registering them in the system. In return the information of that user and a set of tokens will be given to authenticate the user in the application. 
 
 **Request body example:**
 
@@ -33,12 +35,18 @@ This will include the API endpoints in further details, in case the overview tab
 `UserCreatedResponseModel` with following data values:
 ```json
 {
-  "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  "email": "string",
-  "name": "string",
-  "surname": "string",
-  "birthday": "2024-04-08",
-  "accountType": "string"
+  "userInfo": {
+    "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "email": "string",
+    "name": "string",
+    "surname": "string",
+    "birthday": "2024-04-08",
+    "accountType": "string"
+  },
+  "tokenResponseModel": {
+    "token": "string",
+    "refreshToken": "string"
+  }
 }
 ```
 
@@ -71,6 +79,8 @@ This will include the API endpoints in further details, in case the overview tab
 </table>   
 
 #### `POST /auth/token`
+
+This is normally the endpoint which will be reached when an account is attempting to login to either of the applications. In return they'll retrieve a `token` and a `refresh token`.
 
 **Request Header example:**
 
@@ -126,6 +136,8 @@ This will include the API endpoints in further details, in case the overview tab
 
 #### `POST /auth/refresh`
 
+This endpoint is for when a `token` expires in the application. It is expected that there will be sent the `expired token` along with the `refresh token` in the request header and in return a new set of `token` and `refresh token` will be given.
+
 **Request Header example:**
 
 `expiredToken`: The expired token of the accessing account.
@@ -180,6 +192,8 @@ This will include the API endpoints in further details, in case the overview tab
 
 #### `POST /auth/revoke`
 
+This endpoint will be reached when the `refresh token` needs to be removed from an account. The `token` and `refresh token` will have to be provided in the Request headers as shown below.
+
 **Request Header example:**
 
 `token`: The token of the accessing account.
@@ -229,6 +243,8 @@ This will include the API endpoints in further details, in case the overview tab
 ## User endpoint
 
 #### `GET /users/{id}`
+
+This endpoint will be reached if there's a request to get information about a single user. There need to be provided with the user's identifier, and only that user can access that information. If the person has the right access, they will in return get that information.
 
 **URL parameters:**
 
@@ -299,8 +315,37 @@ This will include the API endpoints in further details, in case the overview tab
 <td> 200 SUCCESS</td>
 <td>
 
+`List<BookInfoModel>` with following data values:
 ```json
-FIND THE RIGHT RESPONSE BODY HERE.
+[
+  {
+    "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "publisher": {
+      "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "name": "string"
+    },
+    "title": "string",
+    "coverImage": "string",
+    "contentType": {
+      "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "name": "string"
+    },
+    "publicationDate": "2024-04-08",
+    "length": 0,
+    "genres": [
+      {
+        "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "name": "string"
+      }
+    ],
+    "authors": [
+      {
+        "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "name": "string"
+      }
+    ]
+  }
+]
 ```
 
 </td>
