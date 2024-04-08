@@ -6,6 +6,8 @@ This will include the API endpoints in further details, in case the overview tab
 
 **Request body example:**
 
+`UserCreateModel` with following data values:
+
 ```json 
 {
   "name": "string",
@@ -28,6 +30,7 @@ This will include the API endpoints in further details, in case the overview tab
 <td> 201 CREATED </td>
 <td>
 
+`UserCreatedResponseModel` with following data values:
 ```json
 {
   "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -49,6 +52,7 @@ This will include the API endpoints in further details, in case the overview tab
 </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -70,10 +74,9 @@ This will include the API endpoints in further details, in case the overview tab
 
 **Request Header example:**
 
-```c#
-string email = "emailAddressHere";
-string password = "passwordHere";
-```
+`email`: The email of the account trying to retrieve a token.
+
+`password`: The password of the account trying to retrieve a token.
 
 **Response body examples:**
 
@@ -85,6 +88,7 @@ string password = "passwordHere";
 <td> 202 ACCEPTED</td>
 <td>
 
+`TokenResponseModel` with following data values:
 ```json
 {
   "token": "string",
@@ -102,6 +106,7 @@ string password = "passwordHere";
 </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -124,8 +129,9 @@ string password = "passwordHere";
 **Request Header example:**
 
 ```c#
-string expiredToken= "expiredTokenHere";
-string refreshToken= "refreshTokenHere";
+`expiredToken`: The expired token of the accessing account.
+
+`refreshToken`: The refresh token of the accessing account.
 ```
 
 **Response body examples:**
@@ -138,6 +144,7 @@ string refreshToken= "refreshTokenHere";
 <td> 202 ACCEPTED</td>
 <td>
 
+`TokenResponseModel` with following data values:
 ```json
 {
   "token": "expiredToken",
@@ -155,6 +162,7 @@ string refreshToken= "refreshTokenHere";
 </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -177,8 +185,9 @@ string refreshToken= "refreshTokenHere";
 **Request Header example:**
 
 ```c#
-string expiredToken= "expiredTokenHere";
-string refreshToken= "refreshTokenHere";
+`token`: The token of the accessing account.
+
+`refreshToken`: The refresh token of the accessing account.
 ```
 
 **Response body examples:**
@@ -203,6 +212,7 @@ string refreshToken= "refreshTokenHere";
 </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -226,7 +236,7 @@ string refreshToken= "refreshTokenHere";
 
 **URL parameters:**
 
-`id`: ID of the user.
+`Id`: The identifier of the user.
 
 **Response body examples:**
 
@@ -238,6 +248,7 @@ string refreshToken= "refreshTokenHere";
 <td> 200 SUCCESS</td>
 <td>
 
+`UserInfoModel` with following data values:
 ```json
 {
   "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -258,6 +269,7 @@ string refreshToken= "refreshTokenHere";
 </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -279,9 +291,7 @@ string refreshToken= "refreshTokenHere";
 
 **Request body example:**
 
-```c#
-Guid userId = "userIdGuidHere";
-```
+`Id`: The identifier of the user.
 
 **Response body examples:**
 
@@ -294,14 +304,7 @@ Guid userId = "userIdGuidHere";
 <td>
 
 ```json
-{
-  "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  "email": "string",
-  "name": "string",
-  "surname": "string",
-  "birthday": "2024-04-08",
-  "accountType": "string"
-}
+FIND THE RIGHT RESPONSE BODY HERE.
 ```
 
 </td>
@@ -313,6 +316,7 @@ Guid userId = "userIdGuidHere";
 </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -334,10 +338,9 @@ Guid userId = "userIdGuidHere";
 
 **Request body example:**
 
-```c#
-Guid userId = "userIdGuidHere";
-```
+`Id`: The identifier of the user.
 
+`UserUpdateModel` with following data values:
 ```json
 {
   "name": "string",
@@ -359,6 +362,7 @@ Guid userId = "userIdGuidHere";
 <td> 200 SUCCESS</td>
 <td>
 
+`UserInfoModel` with following data values:
 ```json
 {
   "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -379,6 +383,7 @@ Guid userId = "userIdGuidHere";
 </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -400,9 +405,7 @@ Guid userId = "userIdGuidHere";
 
 **Request body example:**
 
-```c#
-Guid userId = "userIdGuidHere";
-```
+`Id`: The identifier of the user.
 
 **Response body examples:**
 
@@ -425,6 +428,7 @@ Guid userId = "userIdGuidHere";
 </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -446,9 +450,7 @@ Guid userId = "userIdGuidHere";
 
 **Request body example:**
 
-```c#
-Guid userId = "userIdGuidHere";
-```
+`Id`: The identifier of the user.
 
 **Response body examples:**
 
@@ -468,6 +470,7 @@ Guid userId = "userIdGuidHere";
 <td> 500 SERVER ERROR </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -491,6 +494,7 @@ Guid userId = "userIdGuidHere";
 
 **Request body example:**
 
+`BookCreateModel` with following data values:
 ```json
 {
   "contentTypeId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -520,6 +524,7 @@ Guid userId = "userIdGuidHere";
 <td> 201 CREATED</td>
 <td>
 
+`BookInfoModel` with following data values:
 ```json
 {
   "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -560,6 +565,7 @@ Guid userId = "userIdGuidHere";
 </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -581,16 +587,17 @@ Guid userId = "userIdGuidHere";
 
 **Request body example:**
 
-```c#
-Book Query = new BookQuery(){
-   OrderBy = OrderBy.PublicationDate,
-   Genres = new Genre[string1, string2],
-   Descending = true,
-   Max = 10,
-   Page = 1,
-   SearchKey = string.Empty
-};
-```
+`OrderBy`: What you want to order by on the list of books.
+
+`Genres`: What types of genres you want the books to have.
+
+`Descending`: Whether the list should be descending or not.
+
+`Max`: How many books you want shown per page.
+
+`Page`: What page you want to start on.
+
+`SearchKey`: A string to specify something on a book to narrow in the search.
 
 **Response body examples:**
 
@@ -602,6 +609,7 @@ Book Query = new BookQuery(){
 <td> 200 SUCCESS</td>
 <td>
 
+`List<BookInfoModel>` with following data values:
 ```json
 [
   {
@@ -640,6 +648,7 @@ Book Query = new BookQuery(){
 <td> 500 SERVER ERROR </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -661,9 +670,7 @@ Book Query = new BookQuery(){
 
 **Request body example:**
 
-```c#
-Guid bookId = "bookIdHere";
-```
+`Id`: The identifier of the book.
 
 **Response body examples:**
 
@@ -675,6 +682,7 @@ Guid bookId = "bookIdHere";
 <td> 200 SUCCESS</td>
 <td>
 
+`BookInfoModel` with following data values:
 ```json
 {
   "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -711,6 +719,7 @@ Guid bookId = "bookIdHere";
 <td> 404 NOT FOUND<p>500 SERVER ERROR</p> </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -732,10 +741,9 @@ Guid bookId = "bookIdHere";
 
 **Request body example:**
 
-```c#
-Guid bookId = "bookIdHere";
-```
+`Id`: The identifier of the book.
 
+`BookUpdateModel` with following data values:
 ```json
 {
   "contentTypeId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -765,6 +773,7 @@ Guid bookId = "bookIdHere";
 <td> 200 SUCCESS</td>
 <td>
 
+`BookInfoModel` with following data values:
 ```json
 {
   "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -801,6 +810,7 @@ Guid bookId = "bookIdHere";
 <td> 404 NOT FOUND<p>422 CLIENT ERROR</p><p>500 SERVER ERROR</p> </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -822,9 +832,7 @@ Guid bookId = "bookIdHere";
 
 **Request body example:**
 
-```c#
-Guid bookId = "bookIdHere";
-```
+`Id`: The identifier of the book.
 
 **Response body examples:**
 
@@ -844,6 +852,7 @@ Guid bookId = "bookIdHere";
 <td> 500 SERVER ERROR </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -867,6 +876,7 @@ Guid bookId = "bookIdHere";
 
 **Request body example:**
 
+`PublisherCreateModel` with following data values:
 ```json
 {
   "name": "string",
@@ -887,6 +897,7 @@ Guid bookId = "bookIdHere";
 <td> 201 CREATED</td>
 <td>
 
+`PublisherInfoModel` with following data values:
 ```json
 {
   "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -901,6 +912,7 @@ Guid bookId = "bookIdHere";
 <td> 400 BAD REQUEST<p>500 SERVER ERROR</p> </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -922,15 +934,15 @@ Guid bookId = "bookIdHere";
 
 **Request body example:**
 
-```c#
-PublisherQuery = new PublisherQuery(){
-   OrderBy = OrderBy.Name,
-   Descending = true,
-   Max = 10,
-   Page = 1,
-   SearchKey = string.Empty
-};
-```
+`OrderBy`: What you want to order by on the list of publishers.
+
+`Descending`: Whether the list should be descending or not.
+
+`Max`: How many publishers you want shown per page.
+
+`Page`: What page you want to start on.
+
+`SearchKey`: A string to specify something on a publisher to narrow in the search.
 
 **Response body examples:**
 
@@ -942,6 +954,7 @@ PublisherQuery = new PublisherQuery(){
 <td> 200 SUCCESS</td>
 <td>
 
+`List<PublisherInfoModel>` with following data values:
 ```json
 [
   {
@@ -958,6 +971,7 @@ PublisherQuery = new PublisherQuery(){
 <td> 500 SERVER ERROR </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -979,9 +993,7 @@ PublisherQuery = new PublisherQuery(){
 
 **Request body example:**
 
-```c#
-Guid publisherId = "publisherIdHere";
-```
+`Id`: The identifier of the publisher.
 
 **Response body examples:**
 
@@ -993,6 +1005,7 @@ Guid publisherId = "publisherIdHere";
 <td> 200 SUCCESS</td>
 <td>
 
+`PublisherInfoModel` with following data values:
 ```json
 {
   "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -1007,6 +1020,7 @@ Guid publisherId = "publisherIdHere";
 <td> 404 NOT FOUND<p>500 SERVER ERROR</p> </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -1028,9 +1042,7 @@ Guid publisherId = "publisherIdHere";
 
 **Request body example:**
 
-```c#
-Guid publisherId = "publisherIdHere";
-```
+`Id`: The identifier of the publisher
 
 **Response body examples:**
 
@@ -1042,6 +1054,7 @@ Guid publisherId = "publisherIdHere";
 <td> 200 SUCCESS</td>
 <td>
 
+`List<BookInfoModel>` with following data values:
 ```json
 [
   {
@@ -1080,6 +1093,7 @@ Guid publisherId = "publisherIdHere";
 <td> 404 NOT FOUND<p>500 SERVER ERROR</p> </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -1101,10 +1115,9 @@ Guid publisherId = "publisherIdHere";
 
 **Request body example:**
 
-```c#
-Guid publisherId = "publisherIdHere";
-```
+`Id`: The identifier of the publisher.
 
+`PublisherUpdateModel` with following data values:
 ```json
 {
   "name": "string",
@@ -1124,6 +1137,7 @@ Guid publisherId = "publisherIdHere";
 <td> 200 SUCCESS</td>
 <td>
 
+`PublisherInfoModel` with following data values:
 ```json
 {
   "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -1138,6 +1152,7 @@ Guid publisherId = "publisherIdHere";
 <td> 404 NOT FOUND<p>500 SERVER ERROR</p> </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -1159,9 +1174,7 @@ Guid publisherId = "publisherIdHere";
 
 **Request body example:**
 
-```c#
-Guid publisherId = "publisherIdHere";
-```
+`Id`: The identifier of the publisher.
 
 **Response body examples:**
 
@@ -1181,6 +1194,7 @@ Guid publisherId = "publisherIdHere";
 <td> 404 NOT FOUND<p>500 SERVER ERROR</p> </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -1204,6 +1218,7 @@ Guid publisherId = "publisherIdHere";
 
 **Request body example:**
 
+`AuthorCreateModel` with following data values:
 ```json
 {
   "name": "string"
@@ -1220,6 +1235,7 @@ Guid publisherId = "publisherIdHere";
 <td> 200 SUCCESS<p>201 CREATED</p></td>
 <td>
 
+`AuthorInfoModel` with following data values:
 ```json
 {
   "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -1233,6 +1249,7 @@ Guid publisherId = "publisherIdHere";
 <td> 500 SERVER ERROR </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -1266,6 +1283,7 @@ Guid publisherId = "publisherIdHere";
 <td> 200 SUCCESS</td>
 <td>
 
+`List<AuthorInfoModel>` with following data values:
 ```json
 [
   {
@@ -1281,6 +1299,7 @@ Guid publisherId = "publisherIdHere";
 <td> 500 SERVER ERROR </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -1302,9 +1321,7 @@ Guid publisherId = "publisherIdHere";
 
 **Request body example:**
 
-```c#
-Guid authorId = "authorIdHere";
-```
+`Id`: The identifier for the author.
 
 **Response body examples:**
 
@@ -1316,6 +1333,7 @@ Guid authorId = "authorIdHere";
 <td> 200 SUCCESS</td>
 <td>
 
+`AuthorInfoModel` with following data values:
 ```json
   {
     "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -1329,6 +1347,7 @@ Guid authorId = "authorIdHere";
 <td> 404 NOT FOUND<p>500 SERVER ERROR</p> </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -1350,9 +1369,7 @@ Guid authorId = "authorIdHere";
 
 **Request body example:**
 
-```c#
-Guid authorId = "authorIdHere";
-```
+`Id`: The identifier of the author.
 
 **Response body examples:**
 
@@ -1372,6 +1389,7 @@ Guid authorId = "authorIdHere";
 <td> 404 NOT FOUND<p>500 SERVER ERROR</p> </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -1395,6 +1413,7 @@ Guid authorId = "authorIdHere";
 
 **Request body example:**
 
+`GenreCreateModel` with following data values:
 ```json
 {
   "name": "string"
@@ -1411,6 +1430,7 @@ Guid authorId = "authorIdHere";
 <td> 200 SUCCESS<p>201 CREATED</p></td>
 <td>
 
+`GenreInfoModel` with following data values:
 ```json
 {
   "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -1424,6 +1444,7 @@ Guid authorId = "authorIdHere";
 <td> 500 SERVER ERROR </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -1457,6 +1478,7 @@ Guid authorId = "authorIdHere";
 <td> 200 SUCCESS</td>
 <td>
 
+`List<GenreInfoModel>` with following data values:
 ```json
 [
   {
@@ -1472,6 +1494,7 @@ Guid authorId = "authorIdHere";
 <td> 500 SERVER ERROR </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -1493,9 +1516,7 @@ Guid authorId = "authorIdHere";
 
 **Request body example:**
 
-```c#
-Guid genreId = "genreIdHere";
-```
+`Id`: The identifier of the genre.
 
 **Response body examples:**
 
@@ -1507,6 +1528,7 @@ Guid genreId = "genreIdHere";
 <td> 200 SUCCESS</td>
 <td>
 
+`GenreInfoModel` with following data values:
 ```json
 {
   "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -1520,6 +1542,7 @@ Guid genreId = "genreIdHere";
 <td> 404 NOT FOUND<p>500 SERVER ERROR</p> </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -1541,9 +1564,7 @@ Guid genreId = "genreIdHere";
 
 **Request body example:**
 
-```c#
-Guid genreId = "genreIdHere";
-```
+`Id`: The identifier of the genre.
 
 **Response body examples:**
 
@@ -1563,6 +1584,7 @@ Guid genreId = "genreIdHere";
 <td> 404 NOT FOUND<p>500 SERVER ERROR</p> </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
@@ -1598,6 +1620,7 @@ Guid genreId = "genreIdHere";
 <td> 200 SUCCESS</td>
 <td>
 
+`List<ContentTypeInfoModel>` with following data values:
 ```json
 [
   {
@@ -1613,6 +1636,7 @@ Guid genreId = "genreIdHere";
 <td> 500 SERVER ERROR </td>
 <td>
 
+`Results.Problem` will get returned with some of the following data values:
 ```json
 {
   "type": "string",
