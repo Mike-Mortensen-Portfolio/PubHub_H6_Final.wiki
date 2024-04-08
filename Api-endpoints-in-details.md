@@ -128,11 +128,9 @@ This will include the API endpoints in further details, in case the overview tab
 
 **Request Header example:**
 
-```c#
 `expiredToken`: The expired token of the accessing account.
 
 `refreshToken`: The refresh token of the accessing account.
-```
 
 **Response body examples:**
 
@@ -184,11 +182,9 @@ This will include the API endpoints in further details, in case the overview tab
 
 **Request Header example:**
 
-```c#
 `token`: The token of the accessing account.
 
 `refreshToken`: The refresh token of the accessing account.
-```
 
 **Response body examples:**
 
