@@ -20,64 +20,64 @@ The Statuscode is 400 and you can read further about that specific status code b
 
 | **API endpoint**     | **Description**                      | **Request Header**                           | **Request body**       | **Response body**              | **Status code**     |
 |----------------------|--------------------------------------|----------------------------------------------|------------------------|--------------------------------|---------------------|
-| `POST /auth/user`    | Registers a new user                 | None                                         | `UserCreateModel` item | `UserCreateResponseModel` item | Status 201 CREATED  |
-| `POST /auth/token`   | Receives a token on successful login | string `email`, string `password`            | None                   | `TokenResponseModel` item      | Status 202 ACCEPTED |
-| `POST /auth/refresh` | Refreshes an expired token           | string `expiredToken`, string `refreshToken` | None                   | `TokenResponseModel` item      | Status 202 ACCEPTED |
-| `POST /auth/revoke`  | Removes the refresh token            | string `token`, string `refreshToken`        | None                   | None                           | Status 200 OK       |
+| [`POST /auth/user`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#post-authuser)    | Registers a new user                 | None                                         | `UserCreateModel` item | `UserCreateResponseModel` item | Status 201 CREATED  |
+| [`POST /auth/token`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#post-authtoken)   | Receives a token on successful login | string `email`, string `password`            | None                   | `TokenResponseModel` item      | Status 202 ACCEPTED |
+| [`POST /auth/refresh`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#post-authrefresh) | Refreshes an expired token           | string `expiredToken`, string `refreshToken` | None                   | `TokenResponseModel` item      | Status 202 ACCEPTED |
+| [`POST /auth/revoke`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#post-authrevoke)  | Removes the refresh token            | string `token`, string `refreshToken`        | None                   | None                           | Status 200 OK       |
 
 ### User endpoints
 
 | **API endpoint**             | **Description**              | **Request Header**\* | **Request body**                       | **Response body**     | **Status code** |
 |------------------------------|------------------------------|----------------------|----------------------------------------|-----------------------|-----------------|
-| `GET /users/{id}`            | Gets a user                  |                      | guid `userId`                          | `UserInfoModel` item  | Status 200 OK   |
-| `GET /users/{id}/books`      | Gets a users and their books |                      | guid `userId`                          | `BookInfoModel` array | Status 200 OK   |
-| `PUT /users/{id}`            | Updates a user               |                      | guid `userId` & `UserUpdateModel` item | `UserInfoModel` item  | Status 200 OK   |
-| `DELETE /users/{id}`         | Soft-deletes a user          |                      | guid `userId`                          | None                  | Status 200 OK   |
-| `DELETE /users/{id}/suspend` | Suspends a user              |                      | guid `userId`                          | None                  | Status 200 OK   |
+| [`GET /users/{id}`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#get-usersid)            | Gets a user                  |                      | guid `userId`                          | `UserInfoModel` item  | Status 200 OK   |
+| [`GET /users/{id}/books`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#get-usersidbooks)      | Gets a users and their books |                      | guid `userId`                          | `BookInfoModel` array | Status 200 OK   |
+| [`PUT /users/{id}`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#put-usersid)            | Updates a user               |                      | guid `userId` & `UserUpdateModel` item | `UserInfoModel` item  | Status 200 OK   |
+| [`DELETE /users/{id}`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#delete-usersid)         | Soft-deletes a user          |                      | guid `userId`                          | None                  | Status 200 OK   |
+| [`DELETE /users/{id}/suspend`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#delete-usersidsuspend) | Suspends a user              |                      | guid `userId`                          | None                  | Status 200 OK   |
 
 ### Book endpoints
 
 | **API endpoint**     | **Description**     | **Request Header**\* | **Request body**                       | **Response body**     | **Status code**    |
 |----------------------|---------------------|----------------------|----------------------------------------|-----------------------|--------------------|
-| `POST /books`        | Adds a book         |                      | `BookCreateModel` item                 | `BookInfoModel` item  | Status 201 CREATED |
-| `GET /books`         | Gets all books      |                      | `BookQuery` item                       | `BookInfoModel` array | Status 200 OK      |
-| `GET /books/{id}`    | Gets a book         |                      | guid `bookId`                          | `BookInfoModel` item  | Status 200 OK      |
-| `PUT /books/{id}`    | Updates a book      |                      | guid `bookId` & `BookUpdateModel` item | `BookInfoModel` item  | Status 200 OK      |
-| `DELETE /books/{id}` | Soft-deletes a book |                      | guid `bookId`                          | None                  | Status 200 OK      |
+| [`POST /books`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#post-books)        | Adds a book         |                      | `BookCreateModel` item                 | `BookInfoModel` item  | Status 201 CREATED |
+| [`GET /books`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#get-books)         | Gets all books      |                      | `BookQuery` item                       | `BookInfoModel` array | Status 200 OK      |
+| [`GET /books/{id}`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#get-booksid)    | Gets a book         |                      | guid `bookId`                          | `BookInfoModel` item  | Status 200 OK      |
+| [`PUT /books/{id}`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#put-booksid)    | Updates a book      |                      | guid `bookId` & `BookUpdateModel` item | `BookInfoModel` item  | Status 200 OK      |
+| [`DELETE /books/{id}`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#delete-booksid) | Soft-deletes a book |                      | guid `bookId`                          | None                  | Status 200 OK      |
 
 ### Publisher endpoints
 
 | **API endpoint**             | **Description**          | **Request Header**\* | **Request body**                                 | **Response body**          | **Status code**    |
 |------------------------------|--------------------------|----------------------|--------------------------------------------------|----------------------------|--------------------|
-| `POST /publishers`           | Adds a publisher         |                      | `PublisherCreateModel` item                      | `PublisherInfoModel` item  | Status 201 CREATED |
-| `Get /publishers`            | Gets all publishers      |                      | `PublisherQuery` item                            | `PublisherInfoModel` array | Status 200 OK      |
-| `GET /publishers/{id}`       | Gets a publisher         |                      | guid `publisherId`                               | `PublisherInfoModel` item  | Status 200 OK      |
-| `GET /publishers/{id}/books` | Gets a publisher's books |                      | guid `publisherId`                               | `BookInfoModel` array      | Status 200 OK      |
-| `PUT /publishers/{id}`       | Updates a publisher      |                      | guid `publisherId` & `PublisherUpdateModel` item | `PublisherInfoModel` item  | Status 200 OK      |
-| `DELETE /publishers/{id}`    | Soft-deletes a publisher |                      | guid `publisherId`                               | None                       | Status 200 OK      |
+| [`POST /publishers`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#post-publishers)           | Adds a publisher         |                      | `PublisherCreateModel` item                      | `PublisherInfoModel` item  | Status 201 CREATED |
+| [`Get /publishers`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#get-publishers)            | Gets all publishers      |                      | `PublisherQuery` item                            | `PublisherInfoModel` array | Status 200 OK      |
+| [`GET /publishers/{id}`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#get-publishersid)       | Gets a publisher         |                      | guid `publisherId`                               | `PublisherInfoModel` item  | Status 200 OK      |
+| [`GET /publishers/{id}/books`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#get-publishersidbooks) | Gets a publisher's books |                      | guid `publisherId`                               | `BookInfoModel` array      | Status 200 OK      |
+| [`PUT /publishers/{id}`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#put-publishersid)       | Updates a publisher      |                      | guid `publisherId` & `PublisherUpdateModel` item | `PublisherInfoModel` item  | Status 200 OK      |
+| [`DELETE /publishers/{id}`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#delete-publishersid)    | Soft-deletes a publisher |                      | guid `publisherId`                               | None                       | Status 200 OK      |
 
 ### Author endpoint
 
 | **API endpoint**       | **Description**       | **Request Header**\* | **Request body**         | **Response body**       | **Status code**                     |
 |------------------------|-----------------------|----------------------|--------------------------|-------------------------|-------------------------------------|
-| `POST /authors`        | Adds a author         |                      | `AuthorCreateModel` item | `AuthorInfoModel` item  | Status 201 CREATED or Status 200 OK |
-| `GET /authors`         | Gets all author       |                      | None                     | `AuthorInfoModel` array | Status 200 OK                       |
-| `GET /authors/{id}`    | Gets a author         |                      | guid `authorId`          | `AuthorInfoModel` item  | Status 200 OK                       |
-| `DELETE /authors/{id}` | Soft-deletes a author |                      | guid `authorId`          | None                    | Status 200 OK                       |
+| [`POST /authors`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#post-authors)        | Adds a author         |                      | `AuthorCreateModel` item | `AuthorInfoModel` item  | Status 201 CREATED or Status 200 OK |
+| [`GET /authors`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#get-authors)         | Gets all author       |                      | None                     | `AuthorInfoModel` array | Status 200 OK                       |
+| [`GET /authors/{id}`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#get-authorsid)    | Gets a author         |                      | guid `authorId`          | `AuthorInfoModel` item  | Status 200 OK                       |
+| [`DELETE /authors/{id}`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#delete-authorsid) | Soft-deletes a author |                      | guid `authorId`          | None                    | Status 200 OK                       |
 
 ### Genre endpoint
 
 | **API endpoint**      | **Description**      | **Request Header**\* | **Request body**        | **Response body**      | **Status code**                     |
 |-----------------------|----------------------|----------------------|-------------------------|------------------------|-------------------------------------|
-| `POST /genres`        | Adds a genre         |                      | `GenreCreateModel` item | `GenreInfoModel` item  | Status 201 CREATED or Status 200 OK |
-| `GET /genres`         | Gets all genres      |                      | None                    | `GenreInfoModel` array | Status 200 OK                       |
-| `GET /genres/{id}`    | Gets a genre         |                      | guid `genreId`          | `GenreInfoModel` item  | Status 200 OK                       |
-| `DELETE /genres/{id}` | Soft-deletes a genre |                      | guid `genreId`          | None                   | Status 200 OK                       |
+| [`POST /genres`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#post-genres)        | Adds a genre         |                      | `GenreCreateModel` item | `GenreInfoModel` item  | Status 201 CREATED or Status 200 OK |
+| [`GET /genres`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#get-genres)         | Gets all genres      |                      | None                    | `GenreInfoModel` array | Status 200 OK                       |
+| [`GET /genres/{id}`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#get-genresid)    | Gets a genre         |                      | guid `genreId`          | `GenreInfoModel` item  | Status 200 OK                       |
+| [`DELETE /genres/{id}`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#delete-genresid) | Soft-deletes a genre |                      | guid `genreId`          | None                   | Status 200 OK                       |
 
 ### ContentType endpoint
 
 | **API endpoint**    | **Description**       | **Request Header**\* | **Request body** | **Response body**            | **Status code** |
 |---------------------|-----------------------|----------------------|------------------|------------------------------|-----------------|
-| `GET /contentTypes` | Gets all contentTypes |                      | None             | `ContentTypeInfoModel` array | Status 200 OK   |
+| [`GET /contentTypes`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#contenttype-endpoints) | Gets all contentTypes |                      | None             | `ContentTypeInfoModel` array | Status 200 OK   |
 
 (*) - Whenever there is a this symbol in the **Request Header** it means that all the endpoints will have a string `Bearer` in their request headers.
