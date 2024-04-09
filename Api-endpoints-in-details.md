@@ -301,6 +301,8 @@ This endpoint will be reached if there's a request to get information about a si
 
 #### `GET /users/{id}/books`
 
+This endpoint will be reached by a specific end-user trying to retrieve all the books that they either own or have a subscription to.
+
 **Request body example:**
 
 `Id`: The identifier of the user.
@@ -377,6 +379,8 @@ This endpoint will be reached if there's a request to get information about a si
 
 #### `PUT /users/{id}`
 
+This endpoint will be reached when a user tries to update their personal information, and there will also be made checks on the user being who they actually say that they are.
+
 **Request body example:**
 
 `Id`: The identifier of the user.
@@ -444,6 +448,8 @@ This endpoint will be reached if there's a request to get information about a si
 
 #### `DELETE /users/{id}`
 
+When a user wants to delete themselves, we will soft-delete them in the database and remove their account from our database.
+
 **Request body example:**
 
 `Id`: The identifier of the user.
@@ -489,6 +495,8 @@ This endpoint will be reached if there's a request to get information about a si
 
 #### `DELETE /users/{id}/suspend`
 
+This endpoint is reached when suspending a user, so they will get the account type of suspsended instead of having the user account type.
+
 **Request body example:**
 
 `Id`: The identifier of the user.
@@ -532,6 +540,8 @@ This endpoint will be reached if there's a request to get information about a si
 ## Book endpoints
 
 #### `POST /books`
+
+This endpoint is reached when a publisher is adding a new audio- or e-book to the database.
 
 **Request body example:**
 
@@ -626,6 +636,8 @@ This endpoint will be reached if there's a request to get information about a si
 
 #### `GET /books`
 
+This endpoint is retrieved when needing a list of all books in a database, where they is expected to be passed in a query so sort the books in the wished way for the user.
+
 **Request body example:**
 
 `OrderBy`: What you want to order by on the list of books.
@@ -709,6 +721,8 @@ This endpoint will be reached if there's a request to get information about a si
 
 #### `GET /books/{id}`
 
+The endpoint will be reached if there's a wanting information about a specific book; here there will be checked whether the user has some sort of owner privilege to even obtain these information.
+
 **Request body example:**
 
 `Id`: The identifier of the book.
@@ -779,6 +793,8 @@ This endpoint will be reached if there's a request to get information about a si
 </table> 
 
 #### `PUT /books/{id}`
+
+Will be reached if a publisher wishes to update some information on one of the books that they own. This endpoint, however, isn't currently in a working state and in the prototype the publisher cannot update a book at the current state.
 
 **Request body example:**
 
@@ -871,6 +887,8 @@ This endpoint will be reached if there's a request to get information about a si
 
 #### `DELETE /books/{id}`
 
+This endpoint will be reached if a publisher wishes to remove their book from the database, so that it isn't accessible any longer to any consumers.
+
 **Request body example:**
 
 `Id`: The identifier of the book.
@@ -914,6 +932,8 @@ This endpoint will be reached if there's a request to get information about a si
 ## Publisher endpoints
 
 #### `POST /publishers`
+
+This endpoint will be reached when an operator will be adding new publishers to the system and only *they* can add publishers. 
 
 **Request body example:**
 
@@ -972,6 +992,8 @@ This endpoint will be reached if there's a request to get information about a si
 </table> 
 
 #### `Get /publishers`
+
+This endpoint is used to retrieve all existing publishers already in-cooperated in our system. 
 
 **Request body example:**
 
@@ -1032,6 +1054,8 @@ This endpoint will be reached if there's a request to get information about a si
 
 #### `GET /publishers/{id}`
 
+This endpoint will return one specific publisher by the given identifier, and it is only that specific publisher or operator that should be able to get this kind of information.
+
 **Request body example:**
 
 `Id`: The identifier of the publisher.
@@ -1080,6 +1104,8 @@ This endpoint will be reached if there's a request to get information about a si
 </table> 
 
 #### `GET /publishers/{id}/books`
+
+This endpoint will be reached when a publisher wants a list of all their owned books. Here there is a check on whether the publisher really is the publishers of the books in the list.
 
 **Request body example:**
 
@@ -1154,6 +1180,8 @@ This endpoint will be reached if there's a request to get information about a si
 
 #### `PUT /publishers/{id}`
 
+This endpoint will be reached in case a publisher needs to update their name or account in any ways. Again, with a check that the publisher who is attempting to access this endpoint, is the actual publisher which account will be updated.
+
 **Request body example:**
 
 `Id`: The identifier of the publisher.
@@ -1213,6 +1241,8 @@ This endpoint will be reached if there's a request to get information about a si
 
 #### `DELETE /publishers/{id}`
 
+This endpoint will be reached when a publisher wishes to leave and be removed from the system.
+
 **Request body example:**
 
 `Id`: The identifier of the publisher.
@@ -1256,6 +1286,8 @@ This endpoint will be reached if there's a request to get information about a si
 ## Author endpoints
 
 #### `POST /authors`
+
+This endpoint will be reached when there is a new author being added to a book; only publishers will be able to add them.
 
 **Request body example:**
 
@@ -1310,6 +1342,8 @@ This endpoint will be reached if there's a request to get information about a si
 
 #### `GET /authors`
 
+This endpoint will retrieve a list of all authors already existing in the database.
+
 **Request body example:**
 
 ```No Request body```
@@ -1360,6 +1394,8 @@ This endpoint will be reached if there's a request to get information about a si
 
 #### `GET /authors/{id}`
 
+This endpoint will be reached whenever information is needed about a specific author.
+
 **Request body example:**
 
 `Id`: The identifier for the author.
@@ -1408,6 +1444,8 @@ This endpoint will be reached if there's a request to get information about a si
 
 #### `DELETE /authors/{id}`
 
+This endpoint will be reached when an author needs to be removed from the database.
+
 **Request body example:**
 
 `Id`: The identifier of the author.
@@ -1451,6 +1489,8 @@ This endpoint will be reached if there's a request to get information about a si
 ## Genre endpoints
 
 #### `POST /genres`
+
+This endpoint will be reached when there's a new genre being added to the database.
 
 **Request body example:**
 
@@ -1505,6 +1545,8 @@ This endpoint will be reached if there's a request to get information about a si
 
 #### `GET /genres`
 
+This endpoint will be reached when you want to retrieve all genres in the form of a list.
+
 **Request body example:**
 
 ```No request body```
@@ -1555,6 +1597,8 @@ This endpoint will be reached if there's a request to get information about a si
 
 #### `GET /genres/{id}`
 
+This endpoint will be reached when you want to get information about a single specific genre.
+
 **Request body example:**
 
 `Id`: The identifier of the genre.
@@ -1603,6 +1647,8 @@ This endpoint will be reached if there's a request to get information about a si
 
 #### `DELETE /genres/{id}`
 
+This endpoint will be reached when a specific genre needs to be removed from the system.
+
 **Request body example:**
 
 `Id`: The identifier of the genre.
@@ -1646,6 +1692,8 @@ This endpoint will be reached if there's a request to get information about a si
 ## ContentType endpoints
 
 #### `GET /contentTypes`
+
+This endpoint will be reached when you want to retrieve a list of all existing content types.
 
 **Request body example:**
 
