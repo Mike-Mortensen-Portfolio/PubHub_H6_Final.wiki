@@ -56,7 +56,7 @@ This endpoint is to register an end-user of the Book mobile or Book web applicat
 <td> 
 400 BAD REQUEST
 <p>500 SERVER ERROR</p>
-422 CLIENT ERROR
+422 UNPROCESSABLE CONTENT
 </td>
 <td>
 
@@ -611,7 +611,7 @@ This endpoint is reached when a publisher is adding a new audio- or e-book to th
 <tr>
 <td> 
 409 CONFLICT
-<p>422 CLIENT ERROR</p>
+<p>422 UNPROCESSABLE CONTENT</p>
 500 SERVER ERROR 
 </td>
 <td>
@@ -864,7 +864,7 @@ Will be reached if a publisher wishes to update some information on one of the b
 </td>
 </tr>
 <tr>
-<td> 404 NOT FOUND<p>422 CLIENT ERROR</p><p>500 SERVER ERROR</p> </td>
+<td> 404 NOT FOUND<p>422 UNPROCESSABLE CONTENT</p><p>500 SERVER ERROR</p> </td>
 <td>
 
 `Results.Problem` will get returned with some of the following data values:
