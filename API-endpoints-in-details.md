@@ -240,7 +240,7 @@ This endpoint will be reached when the `refresh token` needs to be removed from 
 </tr>
 </table> 
 
-## User endpoint
+## User endpoints
 
 #### `GET /users/{id}`
 
@@ -377,6 +377,62 @@ This endpoint will be reached by a specific end-user trying to retrieve all the 
 </tr>
 </table>   
 
+#### `GET /users/{id}/books/{bookId}`
+
+Used by users to retrieve content of books they have been granted access to.
+
+**URL parameters:**
+
+`id`: The identifier of the user.
+`bookId`: The identifier of the book. The user must have access to this book.
+
+**Response body examples:**
+
+<table>
+<tr>
+<td> Status codes </td> <td> Response bodies </td>
+</tr>
+<tr>
+<td> 200 SUCCESS</td>
+<td>
+
+`UserBookContentModel` with following data values:
+```json
+{
+  "bookContent": "string",
+  "accessTypeId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "progressInProcent": 0,
+  "acquireDate": "2024-04-16T08:51:01.957Z"
+}
+```
+
+</td>
+</tr>
+<tr>
+<td> 
+404 NOT FOUND
+<p>500 SERVER ERROR</p>
+</td>
+<td>
+
+`Results.Problem` will get returned with some of the following data values:
+```json
+{
+  "type": "string",
+  "title": "string",
+  "status": 0,
+  "detail": "string",
+  "instance": "string",
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+```
+
+</td>
+</tr>
+</table> 
+
 #### `PUT /users/{id}`
 
 This endpoint will be reached when a user tries to update their personal information, and there will also be made checks on the user being who they actually say that they are.
@@ -416,6 +472,73 @@ This endpoint will be reached when a user tries to update their personal informa
   "surname": "string",
   "birthday": "2024-04-08",
   "accountType": "string"
+}
+```
+
+</td>
+</tr>
+<tr>
+<td> 
+404 NOT FOUND
+<p>500 SERVER ERROR</p>
+</td>
+<td>
+
+`Results.Problem` will get returned with some of the following data values:
+```json
+{
+  "type": "string",
+  "title": "string",
+  "status": 0,
+  "detail": "string",
+  "instance": "string",
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+```
+
+</td>
+</tr>
+</table> 
+
+#### `PUT /users/{id}/books`
+
+Update the progress data for a given book in a users library. The progress is in percent and will be calculated on the client, so that it can resume the content from were the user left of.
+
+**URL parameters:**
+
+`id`: The identifier of the user.
+
+**Request body example:**
+
+`UserBookUpdateModel` with following data values:
+```json
+{
+  "bookId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "progressInProcent": 0
+}
+```
+
+**Response body examples:**
+
+<table>
+<tr>
+<td> Status codes </td> <td> Response bodies </td>
+</tr>
+<tr>
+<td> 200 SUCCESS</td>
+<td>
+
+`UserBookInfoModel` with following data values:
+```json
+{
+  "userBookId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "bookId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "userId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "accessTypeId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "progressInProcent": 0,
+  "acquireDate": "2024-04-16T09:13:10.165Z"
 }
 ```
 
