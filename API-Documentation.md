@@ -5,14 +5,14 @@ If you recieved this repsonse it means that the attempt to persist an entity yie
 
 Make sure to only push data for creation that is not already persisted. If you intended to update an entity use the update endpoints for the respective endpoint you're attempting to update.
 
-The Statuscode is 409 and you can read further about that specific status code by accessing this [link](https://www.webfx.com/web-development/glossary/http-status-codes/what-is-a-409-status-code/).
+The Statuscode is 409 and you can read further about that specific status code by accessing this [link](https://datatracker.ietf.org/doc/html/rfc9110#name-409-conflict).
 
 ### Validation Problem Specification
 If you received this response it means that one or more properties in the request were invalid - this could represent that one or more values weren't in the request or simply not equals to the needed body.
 
 Make sure that you're pushing the right data in when you're requesting or sending data.
 
-The Statuscode is 400 and you can read further about that specific status code by accessing this [link](https://www.webfx.com/web-development/glossary/http-status-codes/what-is-a-400-status-code/).
+The Statuscode is 400 and you can read further about that specific status code by accessing this [link](https://datatracker.ietf.org/doc/html/rfc9110#name-400-bad-request).
 
 ## API endpoints overview
 
