@@ -27,13 +27,15 @@ The Statuscode is 400 and you can read further about that specific status code b
 
 ### User endpoints
 
-| **API endpoint**             | **Description**              | **Request Header**\* | **Request body**                       | **Response body**     | **Status code** |
-|------------------------------|------------------------------|----------------------|----------------------------------------|-----------------------|-----------------|
-| [`GET /users/{id}`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#get-usersid)            | Gets a user                  |                      | guid `userId`                          | `UserInfoModel` item  | Status 200 OK   |
-| [`GET /users/{id}/books`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#get-usersidbooks)      | Gets a users and their books |                      | guid `userId`                          | `BookInfoModel` array | Status 200 OK   |
-| [`PUT /users/{id}`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#put-usersid)            | Updates a user               |                      | guid `userId` & `UserUpdateModel` item | `UserInfoModel` item  | Status 200 OK   |
-| [`DELETE /users/{id}`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#delete-usersid)         | Soft-deletes a user          |                      | guid `userId`                          | None                  | Status 200 OK   |
-| [`DELETE /users/{id}/suspend`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#delete-usersidsuspend) | Suspends a user              |                      | guid `userId`                          | None                  | Status 200 OK   |
+| **API endpoint**                                                                                                                                       | **Description**              | **Request Header**\* | **Request body**                           | **Response body**      | **Status code** |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------|----------------------|--------------------------------------------|------------------------|-----------------|
+| [`GET /users/{id}`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#get-usersid)                             | Gets a user                  |                      | guid `userId`                              | `UserInfoModel` item   | Status 200 OK   |
+| [`GET /users/{id}/books`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#get-usersidbooks)                  | Gets a users and their books |                      | guid `userId`                              | `BookInfoModel` array  | Status 200 OK   |
+| [`GET /users/{id}/books/{bookId}`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#get-usersid-books-bookid) | Get content of a book        |                      | guid `userId` & guid `bookId`              | `UserBookContentModel` | Status 200 OK   |
+| [`PUT /users/{id}`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#put-usersid)                             | Updates a user               |                      | guid `userId` & `UserUpdateModel` item     | `UserInfoModel` item   | Status 200 OK   |
+| [`PUT /users/{id}/books`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#put-usersid-books)                 | Updates a user book          |                      | guid `userId` & `UserBookUpdateModel` item | `UserBookInfoModel`    | Status 200 OK   |
+| [`DELETE /users/{id}`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#delete-usersid)                       | Soft-deletes a user          |                      | guid `userId`                              | None                   | Status 200 OK   |
+| [`DELETE /users/{id}/suspend`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#delete-usersidsuspend)        | Suspends a user              |                      | guid `userId`                              | None                   | Status 200 OK   |
 
 ### Book endpoints
 
