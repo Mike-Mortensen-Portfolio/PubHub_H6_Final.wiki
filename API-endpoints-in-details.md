@@ -1302,7 +1302,6 @@ This endpoint will be reached when a publisher wants a list of all their owned b
 </tr>
 </table> 
 
-ARSTARST
 #### `GET /publishers/{id}/books/{bookId}`
 Used by publishers to retreive content of their books.
 
