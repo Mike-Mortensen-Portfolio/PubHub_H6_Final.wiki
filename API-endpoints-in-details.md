@@ -384,6 +384,7 @@ Used by users to retrieve content of books they have been granted access to.
 **URL parameters:**
 
 `id`: The identifier of the user.
+
 `bookId`: The identifier of the book. The user must have access to this book.
 
 **Response body examples:**
@@ -1281,6 +1282,60 @@ This endpoint will be reached when a publisher wants a list of all their owned b
 </tr>
 <tr>
 <td> 404 NOT FOUND<p>500 SERVER ERROR</p> </td>
+<td>
+
+`Results.Problem` will get returned with some of the following data values:
+```json
+{
+  "type": "string",
+  "title": "string",
+  "status": 0,
+  "detail": "string",
+  "instance": "string",
+  "additionalProp1": "string",
+  "additionalProp2": "string",
+  "additionalProp3": "string"
+}
+```
+
+</td>
+</tr>
+</table> 
+
+ARSTARST
+#### `GET /publishers/{id}/books/{bookId}`
+Used by publishers to retreive content of their books.
+
+**URL parameters:**
+
+`id`: The identifier of the publisher.
+
+`bookId`: The identifier of the book. The book must be associated with the publisher.
+
+**Response body examples:**
+
+<table>
+<tr>
+<td> Status codes </td> <td> Response bodies </td>
+</tr>
+<tr>
+<td> 200 SUCCESS</td>
+<td>
+
+`UserBookContentModel` with following data values:
+```json
+{
+  "bookContent": "string"
+}
+```
+
+</td>
+</tr>
+<tr>
+<td> 
+404 NOT FOUND
+<p>500 SERVER ERROR</p>
+</td>
 <td>
 
 `Results.Problem` will get returned with some of the following data values:
