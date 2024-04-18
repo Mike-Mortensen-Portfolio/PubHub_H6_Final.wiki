@@ -70,12 +70,12 @@ The Statuscode is 400 and you can read further about that specific status code b
 
 ### Genre endpoint
 
-| **API endpoint**      | **Description**      | **Request Header**\* | **Request body**        | **Response body**      | **Status code**                     |
-|-----------------------|----------------------|----------------------|-------------------------|------------------------|-------------------------------------|
-| [`POST /genres`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#post-genres)        | Adds a genre         |                      | `GenreCreateModel` item | `GenreInfoModel` item  | Status 201 CREATED or Status 200 OK |
-| [`GET /genres`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#get-genres)         | Gets all genres      |                      | None                    | `GenreInfoModel` array | Status 200 OK                       |
-| [`GET /genres/{id}`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#get-genresid)    | Gets a genre         |                      | guid `genreId`          | `GenreInfoModel` item  | Status 200 OK                       |
-| [`DELETE /genres/{id}`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#delete-genresid) | Soft-deletes a genre |                      | guid `genreId`          | None                   | Status 200 OK                       |
+| **API endpoint**                                                                                                                   | **Description**      | **Request Header**\* | **Request body**        | **Response body**      | **Status code**                     |
+|------------------------------------------------------------------------------------------------------------------------------------|----------------------|----------------------|-------------------------|------------------------|-------------------------------------|
+| [`POST /genres`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#post-genres)            | Adds a genre         |                      | `GenreCreateModel` item | `GenreInfoModel` item  | Status 201 CREATED or Status 200 OK |
+| [`GET /genres`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#get-genres)              | Gets all genres      |                      | None                    | `GenreInfoModel` array | Status 200 OK                       |
+| [`GET /genres/{id}`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#get-genresid)       | Gets a genre         |                      | None                    | `GenreInfoModel` item  | Status 200 OK                       |
+| [`DELETE /genres/{id}`](https://github.com/Mike-Mortensen-Portfolio/PubHub_H6_Final/wiki/Api-endpoints-in-details#delete-genresid) | Soft-deletes a genre |                      | None                    | None                   | Status 200 OK                       |
 
 ### ContentType endpoint
 
